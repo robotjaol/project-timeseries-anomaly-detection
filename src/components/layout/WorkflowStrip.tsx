@@ -32,7 +32,7 @@ export const WorkflowStrip: React.FC<WorkflowStripProps> = ({
   const activeStepIdx = WORKFLOW_STEPS.findIndex((s) => s.id === activeView);
 
   return (
-    <div className="flex items-center justify-between gap-2 border-b border-line/65 bg-canvas/85 px-4 lg:px-6 h-9 shrink-0 overflow-x-auto anim-panel-body">
+    <div className="flex items-center justify-between gap-2 border-b border-line/65 bg-canvas/85 px-4 lg:px-6 h-9 shrink-0 overflow-x-auto no-scrollbar anim-panel-body">
       <nav aria-label="Guided workflow" className="flex items-center gap-1 min-w-0">
         {WORKFLOW_STEPS.map((step, idx) => {
           const isActive = step.id === activeView;

@@ -53,6 +53,7 @@ import { DeploymentStudioView } from './components/views/DeploymentStudioView';
 import { Button } from './components/ui/button';
 import { IconToggleButton } from './components/ui/disclosure';
 import { BootSplash, ViewSkeleton } from './components/ui/loading';
+import { BrandMark } from './components/ui/BrandMark';
 import { WORKSPACE_NAV } from './components/layout/Sidebar';
 
 export default function App() {
@@ -708,16 +709,19 @@ export default function App() {
           </button>
           <IconToggleButton
             active={!sidebarCollapsed}
-            label={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+            label={sidebarCollapsed ? 'Pin sidebar open ([)' : 'Auto-collapse sidebar ([)'}
             onClick={() => setSidebarCollapsed((c) => !c)}
             className="hidden lg:inline-flex"
           >
             <PanelLeft className="h-4 w-4" />
           </IconToggleButton>
 
-          <span className="font-display text-sm font-semibold tracking-tight text-ink whitespace-nowrap shrink-0">
-            SigLab
-          </span>
+          <div className="flex items-center gap-2 shrink-0 pl-0.5">
+            <BrandMark className="h-5 w-5" />
+            <span className="font-display text-sm font-semibold tracking-tight text-ink whitespace-nowrap">
+              SigLab
+            </span>
+          </div>
           <span className="hidden sm:inline text-line-strong select-none">/</span>
           <span className="hidden sm:inline text-xs font-medium text-ink-muted whitespace-nowrap shrink-0">
             {WORKSPACE_NAV.find((n) => n.id === activeView)?.label}

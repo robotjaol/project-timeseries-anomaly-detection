@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { X } from 'lucide-react';
 import { cn } from '../../lib/utils';
+import { BrandMark } from './BrandMark';
 
 interface BootSplashProps {
   onDone: () => void;
@@ -30,7 +31,7 @@ export const BootSplash: React.FC<BootSplashProps> = ({ onDone, durationMs = 460
     >
       <div className="flex flex-col items-center gap-4 anim-pop">
         <div className="flex items-center gap-2.5">
-          <div className="h-2.5 w-2.5 rounded-full bg-accent" />
+          <BrandMark className="h-7 w-7 shadow-sm rounded-[8px]" />
           <span className="font-display text-xl font-semibold tracking-tight text-ink">
             SigLab
           </span>
