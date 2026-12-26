@@ -1,0 +1,6 @@
+{
+  "name": "SigLab Workbench",
+  "description": "Client-side time-series signal processing, visual pipeline design, anomaly detection, evaluation, and deployment specification workbench.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

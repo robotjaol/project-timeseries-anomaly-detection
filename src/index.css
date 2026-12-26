@@ -1,0 +1,247 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "Public Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-canvas: var(--bg-canvas);
+  --color-panel: var(--bg-panel);
+  --color-surface: var(--bg-surface);
+  --color-surface-hover: var(--bg-surface-hover);
+  --color-line: var(--border-line);
+  --color-line-strong: var(--border-line-strong);
+  --color-ink: var(--text-ink);
+  --color-ink-muted: var(--text-ink-muted);
+  --color-ink-subtle: var(--text-ink-subtle);
+  --color-accent: var(--accent-main);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-good: var(--state-good);
+  --color-warn: var(--state-warn);
+  --color-crit: var(--state-crit);
+}
+
+:root {
+  --bg-canvas: #f5f5f7;
+  --bg-panel: #ffffff;
+  --bg-surface: #f1f1f4;
+  --bg-surface-hover: #e7e7ec;
+  --border-line: #e5e5ea;
+  --border-line-strong: #cfcfd8;
+  --text-ink: #1d1d1f;
+  --text-ink-muted: #51515a;
+  --text-ink-subtle: #6e6e77;
+  --accent-main: #0066cc;
+  --accent-hover: #0055ad;
+  --accent-soft: rgba(0, 102, 204, 0.09);
+  --state-good: #047857;
+  --state-warn: #b45309;
+  --state-crit: #be123c;
+  color-scheme: light;
+}
+
+.dark {
+  --bg-canvas: #0e1014;
+  --bg-panel: #15181f;
+  --bg-surface: #1d212a;
+  --bg-surface-hover: #262b36;
+  --border-line: #272c38;
+  --border-line-strong: #394050;
+  --text-ink: #f2f4f7;
+  --text-ink-muted: #a4abb8;
+  --text-ink-subtle: #7e8797;
+  --accent-main: #3b82f6;
+  --accent-hover: #60a5fa;
+  --accent-soft: rgba(59, 130, 246, 0.16);
+  --state-good: #34d399;
+  --state-warn: #fbbf24;
+  --state-crit: #fb7185;
+  color-scheme: dark;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    font-family: var(--font-sans);
+    background-color: var(--bg-canvas);
+    color: var(--text-ink);
+  }
+
+  button,
+  select,
+  input,
+  textarea {
+    font-family: inherit;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--accent-main);
+    outline-offset: 1px;
+  }
+}
+
+/* Crisp thin scrollbars suitable for dense engineering consoles */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-line-strong);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-ink-subtle);
+}
+
+.pipeline-grid-bg {
+  background-image: radial-gradient(var(--border-line-strong) 0.9px, transparent 0.9px);
+  background-size: 20px 20px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Silky compositor-only spring motion across views, sections, nav, and drawers */
+@keyframes sig-view-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.996);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes sig-panel-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sig-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes sig-slide-left {
+  from {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes sig-slide-right {
+  from {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes sig-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes sig-focus-zoom {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.anim-view {
+  animation: sig-view-enter 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.anim-stagger > * {
+  animation: sig-view-enter 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.anim-stagger > *:nth-child(1) { animation-delay: 0ms; }
+.anim-stagger > *:nth-child(2) { animation-delay: 35ms; }
+.anim-stagger > *:nth-child(3) { animation-delay: 70ms; }
+.anim-stagger > *:nth-child(4) { animation-delay: 105ms; }
+.anim-stagger > *:nth-child(5) { animation-delay: 140ms; }
+.anim-stagger > *:nth-child(6) { animation-delay: 175ms; }
+
+.anim-panel-body {
+  animation: sig-panel-reveal 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.anim-pop {
+  animation: sig-pop-in 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.anim-slide-left {
+  animation: sig-slide-left 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.anim-slide-right {
+  animation: sig-slide-right 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.anim-fade {
+  animation: sig-fade-in 180ms ease-out both;
+}
+
+.anim-focus-zoom {
+  animation: sig-focus-zoom 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.tap-press {
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+.tap-press:active {
+  transform: scale(0.96);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-view,
+  .anim-stagger > *,
+  .anim-panel-body,
+  .anim-pop,
+  .anim-slide-left,
+  .anim-slide-right,
+  .anim-fade,
+  .anim-focus-zoom {
+    animation: none !important;
+  }
+  .tap-press:active {
+    transform: none !important;
+  }
+}
